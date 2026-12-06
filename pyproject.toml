@@ -1,18 +1,38 @@
 # ============================================================
-# pyproject.toml (Project Configuration for Python)
+# pyproject.toml
+# ============================================================
+# Updated 2026-11-19 to follow Python packaging best practices.
+# See: https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+# Validate:
+# uvx --with packaging validate-pyproject pyproject.toml
+#
+# REQ: All Python src/ projects SHOULD include pyproject.toml.
+# WHAT: Defines project identity, dependencies, and build configuration.
+# WHY: Keeps Python project metadata and package requirements together.
+# CUSTOM: Update project identity, dependencies, and package paths.
+
+# ============================================================
+# === PROJECT ===
 # ============================================================
 
-# REQ.PYTHON: Python projects MUST include pyproject.toml as the single source of truth.
-# WHY: Centralizes project configuration.
-
 [project]
-name = "introtopython" # CUSTOM: Package distribution name (use lowercase and dashes).
+
+# === 1. PROJECT IDENTITY ===
+
+name = "introtopython" # CUSTOM: Python project name, usually matching the repository.
 version="0.9.0"  # WHY: start with initial version.
 description = "Environment + tooling for running IntroToPython textbook examples (examples are not redistributed)."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
+
+# ============================================================
+# SECTION: CUSTOM RUNTIME PROJECT DEPENDENCIES
+# ============================================================
+# Add more as you enhance the project,
+# then run `uv sync` to update the environment.
 
 dependencies = [
+    # CUSTOM: Add any external dependencies the project code requires.
     "beautifulsoup4",
     "dweepy",
     "geopy",
@@ -34,18 +54,36 @@ dependencies = [
     "watson_developer_cloud"
 ]
 
-[project.optional-dependencies]
-dev = [
-    # REQ.DEV.DEPS: External packages used for linting, testing, type checking, etc.
-    "packaging>=25.0",
-    "pre-commit>=4",
-    "validate-pyproject>=0.11.0",
-]
-docs = []
-audio = [
-  "pyaudio==0.2.14",
-  "pysine==0.9.2",
-]
-
 [project.urls]
 Repository = "https://github.com/denisecase/IntroToPython"
+
+# ============================================================
+# SECTION: DEVELOPMENT AND DOCUMENTATION DEPENDENCIES
+# ============================================================
+# These packages support developing, testing, and documenting the project.
+# They are not required to execute the project code.
+
+[dependency-groups]
+# WHY: Development and documentation tools support maintaining, validating,
+#      and documenting the project without becoming runtime dependencies.
+
+# Uncomment the following lines to include audio dependencies if needed for your project.
+# audio = [
+#   "pyaudio==0.2.14",
+#   "pysine==0.9.2",
+# ]
+
+
+# ============================================================
+# === TOOL CONFIGURATION ===
+# ============================================================
+
+
+# === UV (PYTHON ENVIRONMENT AND DEPENDENCY MANAGEMENT) ===
+
+[tool.uv]
+# WHY: Install all dependency groups with the canonical uv sync.
+default-groups = "all"
+
+# WHY: Allow time for newly published dependency releases to be evaluated.
+exclude-newer = "7 days"

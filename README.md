@@ -7,7 +7,7 @@ Students must obtain the book and its accompanying materials separately.
 
 Note:
 Due to evolving software and incomplete snippets, not all code will run without additional work.
-This repo is used to make much of the code runnable or inspectable in VS Code.
+This repo is used to make much of the code runnable and viewable in VS Code.
 
 ## Recommended Installations
 
@@ -36,24 +36,28 @@ code .
 
 ### 3. Install `uv`
 
-- See [Step 3: Install Tools](https://denisecase.github.io/pro-analytics-02/01-set-up-machine/) for instructions by operating system.
+- See [Step 3: Install Tools](https://denisecase.github.io/pro-analytics-02/01-set-up-machine/).
 
 ### 4. Initialize (Just Once)
 
-Use VS Code menu option `Terminal` / `New Terminal` to open a **VS Code terminal** in the root project folder.
+Use VS Code menu option `Terminal` / `New Terminal` to open a **VS Code terminal**
+in the root project folder.
 Run the following commands, one at a time, hitting ENTER after each:
 
 ```shell
-uv self update
-uv python pin 3.14
-uv sync --extra dev --extra docs --upgrade
+uv python install
+uv lock --upgrade
+uv sync
 
 # the audio features require additional installs
-# start by adding the [audio] packages listed in pyproject.toml:
-uv sync --extra dev --extra docs --extra audio --upgrade
+# to use, uncomment the [audio] packages listed in pyproject.toml
+# and rerun
+# uv lock --upgrade
+# uv sync
 ```
 
-If asked: "We noticed a new environment has been created. Do you want to select it for the workspace folder?" Click **"Yes"**.
+If asked: "We noticed a new environment has been created.
+Do you want to select it for the workspace folder?" Click **"Yes"**.
 
 If successful, you'll see a new `.venv` folder appear in the root project folder.
 

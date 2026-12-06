@@ -7,11 +7,12 @@
 # USAGE: Update fields below; see https://citation-file-format.github.io/ for details.
 
 cff-version: "1.2.0"
+message: "If using this work, please cite it as described in this file."
 type: software
 
-title: "IntroToPython: Tooling and Local Setup"
+title: "IntroToPython"
 version: "0.1.0"
-date-released: "2026-01-06"
+date-released: "2026-08-20"
 
 authors:
   - family-names: Case
@@ -63,4 +64,3 @@ preferred-citation:
     name: "Pearson Education, Inc."
   year: 2020
 
-message: "If you use this repository, please cite the book (preferred) and/or this tooling repo as appropriate."
